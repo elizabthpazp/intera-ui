@@ -19,6 +19,7 @@ export default function BentoGrid({
   className = "",
   style,
 }) {
+  const grid = React.useRef(null);
   const fallback = [
     { id: "1", title: "Analytics", content: "Real-time metrics with spring animations", colSpan: "sm:col-span-2", rowSpan: "", color: "from-violet-500 to-purple-600" },
     { id: "2", title: "Inbox", content: "12 new messages", colSpan: "", rowSpan: "sm:row-span-2", color: "from-blue-500 to-cyan-500" },
@@ -47,7 +48,7 @@ export default function BentoGrid({
   };
 
   return (
-    <div className={cn("grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 auto-rows-[150px] sm:auto-rows-[160px]", className)} style={style}>
+    <div ref={grid} className={cn("grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 auto-rows-[150px] sm:auto-rows-[160px]", className)} style={style}>
       {items.map((item) => (
         <motion.div
           key={item.id}
@@ -55,13 +56,15 @@ export default function BentoGrid({
           drag={draggable}
           dragElastic={0.4}
           dragMomentum={false}
+          dragSnapToOrigin
           dragTransition={{ power: 0.15, timeConstant: 200 }}
           onDragStart={() => setDragId(item.id)}
-          onDragEnd={(_, info) => {
+          onDragEnd={(event) => {
             setDragId(null);
             // Reordenar por proximidad: busca el elemento más cercano al punto de drop
-            const el = document.elementFromPoint(info.point.x, info.point.y);
-            const card = el?.closest("[data-bento-id]");
+            const card = document.elementsFromPoint(event.clientX, event.clientY)
+              .map(el => el.closest("[data-bento-id]"))
+              .find(el => el && el.dataset.bentoId !== item.id && el.parentElement === grid.current);
             const targetId = card?.getAttribute("data-bento-id");
             if (targetId) handleReorder(item.id, targetId);
           }}

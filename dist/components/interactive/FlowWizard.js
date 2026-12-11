@@ -37,6 +37,13 @@ var STEPS = [{
   title: "Lanzar",
   icon: Rocket
 }];
+var emptyForm = {
+  name: "",
+  email: "",
+  plan: "Scale",
+  card: "",
+  agree: false
+};
 export default function FlowWizard(_ref) {
   var _ref$darkMode = _ref.darkMode,
     darkMode = _ref$darkMode === void 0 ? false : _ref$darkMode,
@@ -57,13 +64,7 @@ export default function FlowWizard(_ref) {
     _useState6 = _slicedToArray(_useState5, 2),
     done = _useState6[0],
     setDone = _useState6[1];
-  var _useState7 = useState({
-      name: "",
-      email: "",
-      plan: "Scale",
-      card: "",
-      agree: false
-    }),
+  var _useState7 = useState(emptyForm),
     _useState8 = _slicedToArray(_useState7, 2),
     form = _useState8[0],
     setForm = _useState8[1];
@@ -213,6 +214,8 @@ export default function FlowWizard(_ref) {
             onClick: function onClick() {
               setDone(false);
               setStep(0);
+              setForm(emptyForm);
+              setTouched({});
             },
             className: cn("mt-6 h-10 px-5 rounded-xl text-xs font-bold border", darkMode ? "border-white/15" : "border-black/15"),
             children: "Crear otro"

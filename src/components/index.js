@@ -40,6 +40,9 @@ export { default as FluxBorder } from "./interactive/FluxBorder";
 export { default as LoopCards } from "./interactive/LoopCards";
 export { default as BloomText } from "./interactive/BloomText";
 export { default as TrailBeam } from "./interactive/TrailBeam";
+export { default as PressPrint } from "./interactive/PressPrint";
+export { default as InkDuos } from "./interactive/InkDuos";
+export { default as ProofDeck } from "./interactive/ProofDeck";
 
 // Intera Useful — utilidades que resuelven problemas reales (cero hover decorativo)
 export { default as SmartTable } from "./interactive/SmartTable";

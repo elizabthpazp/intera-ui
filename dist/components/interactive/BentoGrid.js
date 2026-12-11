@@ -34,6 +34,7 @@ export default function BentoGrid(_ref) {
     _ref$className = _ref.className,
     className = _ref$className === void 0 ? "" : _ref$className,
     style = _ref.style;
+  var grid = React.useRef(null);
   var fallback = [{
     id: "1",
     title: "Analytics",
@@ -100,6 +101,7 @@ export default function BentoGrid(_ref) {
     });
   };
   return /*#__PURE__*/_jsx("div", {
+    ref: grid,
     className: cn("grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 auto-rows-[150px] sm:auto-rows-[160px]", className),
     style: style,
     children: items.map(function (item) {
@@ -108,6 +110,7 @@ export default function BentoGrid(_ref) {
         drag: draggable,
         dragElastic: 0.4,
         dragMomentum: false,
+        dragSnapToOrigin: true,
         dragTransition: {
           power: 0.15,
           timeConstant: 200
@@ -115,11 +118,14 @@ export default function BentoGrid(_ref) {
         onDragStart: function onDragStart() {
           return setDragId(item.id);
         },
-        onDragEnd: function onDragEnd(_, info) {
+        onDragEnd: function onDragEnd(event) {
           setDragId(null);
           // Reordenar por proximidad: busca el elemento más cercano al punto de drop
-          var el = document.elementFromPoint(info.point.x, info.point.y);
-          var card = el === null || el === void 0 ? void 0 : el.closest("[data-bento-id]");
+          var card = document.elementsFromPoint(event.clientX, event.clientY).map(function (el) {
+            return el.closest("[data-bento-id]");
+          }).find(function (el) {
+            return el && el.dataset.bentoId !== item.id && el.parentElement === grid.current;
+          });
           var targetId = card === null || card === void 0 ? void 0 : card.getAttribute("data-bento-id");
           if (targetId) handleReorder(item.id, targetId);
         },

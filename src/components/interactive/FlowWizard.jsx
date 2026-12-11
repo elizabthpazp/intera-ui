@@ -15,6 +15,7 @@ const STEPS = [
   { id: "plan", title: "Plan", icon: CreditCard },
   { id: "launch", title: "Lanzar", icon: Rocket },
 ];
+const emptyForm = { name: "", email: "", plan: "Scale", card: "", agree: false };
 
 export default function FlowWizard({
   darkMode = false,
@@ -25,7 +26,7 @@ export default function FlowWizard({
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [done, setDone] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", plan: "Scale", card: "", agree: false });
+  const [form, setForm] = useState(emptyForm);
   const [touched, setTouched] = useState({});
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
@@ -107,7 +108,7 @@ export default function FlowWizard({
               </motion.div>
               <h3 className="text-2xl font-black tracking-tight">¡Listo, {form.name.split(" ")[0] || "founder"}!</h3>
               <p className={cn("text-sm mt-2", darkMode ? "text-white/55" : "text-black/55")}>Plan <b>{form.plan}</b> · confirmación enviada a <b>{form.email}</b></p>
-              <button type="button" onClick={() => { setDone(false); setStep(0); }}
+              <button type="button" onClick={() => { setDone(false); setStep(0); setForm(emptyForm); setTouched({}); }}
                 className={cn("mt-6 h-10 px-5 rounded-xl text-xs font-bold border", darkMode ? "border-white/15" : "border-black/15")}>Crear otro</button>
             </div>
           ) : step === 0 ? (

@@ -44,23 +44,20 @@ export default function DropVault({
     const next = [...files, ...mapped].slice(0, maxFiles);
     setFiles(next);
     onFilesChange(next);
-    // simula upload por archivo válido
-    mapped.forEach((m) => {
-      if (m.status !== "uploading") return;
-      const tick = setInterval(() => {
-        setFiles((prev) => {
-          const copy = prev.map((p) => {
-            if (p.id !== m.id) return p;
-            const np = Math.min(100, p.progress + 12 + Math.random() * 18);
-            return { ...p, progress: np, status: np >= 100 ? "done" : "uploading" };
-          });
-          const doneOne = copy.find((p) => p.id === m.id);
-          if (doneOne && doneOne.status === "done") clearInterval(tick);
-          return copy;
-        });
-      }, 220);
-    });
   };
+
+  const uploading = files.some(file => file.status === "uploading");
+  React.useEffect(() => {
+    if (!uploading) return;
+    const tick = setInterval(() => {
+      setFiles(previous => previous.map(file => {
+        if (file.status !== "uploading") return file;
+        const progress = Math.min(100, file.progress + 20);
+        return { ...file, progress, status: progress === 100 ? "done" : "uploading" };
+      }));
+    }, 220);
+    return () => clearInterval(tick);
+  }, [uploading]);
 
   const remove = (id) => {
     const next = files.filter((f) => f.id !== id);

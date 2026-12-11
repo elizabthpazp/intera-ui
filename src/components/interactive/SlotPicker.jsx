@@ -97,7 +97,7 @@ export default function SlotPicker({
             const taken = TAKEN[s];
             const active = slot === s;
             return (
-              <button key={s} type="button" disabled={taken || !day}
+              <button key={s} type="button" disabled={booked || taken || !day}
                 onClick={() => setSlot(s)}
                 className={cn("h-10 rounded-xl text-[13px] font-bold border transition-all",
                   taken || !day ? "opacity-25 cursor-not-allowed line-through"

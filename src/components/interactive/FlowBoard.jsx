@@ -85,8 +85,8 @@ export default function FlowBoard({
                     <motion.div
                       key={t.id} layout
                       draggable
-                      onDragStart={(e) => { e.dataTransfer.setData("text/plain", t.id); setDragId(t.id); }}
-                      onDragEnd={() => { setDragId(null); setDragOver(null); }}
+                      onDragStartCapture={(e) => { e.dataTransfer.setData("text/plain", t.id); setDragId(t.id); }}
+                      onDragEndCapture={() => { setDragId(null); setDragOver(null); }}
                       initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: dragId === t.id ? 0.4 : 1, scale: 1 }} exit={{ opacity: 0, x: 30 }}
                       className={cn("rounded-2xl border p-3.5 cursor-grab active:cursor-grabbing group",
                         darkMode ? "bg-white/[0.05] border-white/10 hover:border-white/25" : "bg-white border-black/10 shadow-sm hover:shadow-md")}

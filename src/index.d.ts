@@ -31,4 +31,8 @@ export { default as OrbitalMenu } from "./components/interactive/OrbitalMenu";
 export { default as SpotlightGrid } from "./components/interactive/SpotlightGrid";
 
 // Utils
+export { default as PressPrint } from "./components/interactive/PressPrint";
+export { default as InkDuos } from "./components/interactive/InkDuos";
+export { default as ProofDeck } from "./components/interactive/ProofDeck";
+
 export { cn } from "./lib/utils";

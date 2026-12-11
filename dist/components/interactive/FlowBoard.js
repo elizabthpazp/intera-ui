@@ -178,11 +178,11 @@ export default function FlowBoard(_ref) {
                 return /*#__PURE__*/_jsxs(motion.div, {
                   layout: true,
                   draggable: true,
-                  onDragStart: function onDragStart(e) {
+                  onDragStartCapture: function onDragStartCapture(e) {
                     e.dataTransfer.setData("text/plain", t.id);
                     setDragId(t.id);
                   },
-                  onDragEnd: function onDragEnd() {
+                  onDragEndCapture: function onDragEndCapture() {
                     setDragId(null);
                     setDragOver(null);
                   },

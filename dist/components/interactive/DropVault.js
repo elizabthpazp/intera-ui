@@ -71,28 +71,28 @@ export default function DropVault(_ref) {
     var next = [].concat(_toConsumableArray(files), _toConsumableArray(mapped)).slice(0, maxFiles);
     setFiles(next);
     onFilesChange(next);
-    // simula upload por archivo válido
-    mapped.forEach(function (m) {
-      if (m.status !== "uploading") return;
-      var tick = setInterval(function () {
-        setFiles(function (prev) {
-          var copy = prev.map(function (p) {
-            if (p.id !== m.id) return p;
-            var np = Math.min(100, p.progress + 12 + Math.random() * 18);
-            return _objectSpread(_objectSpread({}, p), {}, {
-              progress: np,
-              status: np >= 100 ? "done" : "uploading"
-            });
-          });
-          var doneOne = copy.find(function (p) {
-            return p.id === m.id;
-          });
-          if (doneOne && doneOne.status === "done") clearInterval(tick);
-          return copy;
-        });
-      }, 220);
-    });
   };
+  var uploading = files.some(function (file) {
+    return file.status === "uploading";
+  });
+  React.useEffect(function () {
+    if (!uploading) return;
+    var tick = setInterval(function () {
+      setFiles(function (previous) {
+        return previous.map(function (file) {
+          if (file.status !== "uploading") return file;
+          var progress = Math.min(100, file.progress + 20);
+          return _objectSpread(_objectSpread({}, file), {}, {
+            progress: progress,
+            status: progress === 100 ? "done" : "uploading"
+          });
+        });
+      });
+    }, 220);
+    return function () {
+      return clearInterval(tick);
+    };
+  }, [uploading]);
   var remove = function remove(id) {
     var next = files.filter(function (f) {
       return f.id !== id;

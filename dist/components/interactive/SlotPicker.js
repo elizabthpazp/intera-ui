@@ -170,7 +170,7 @@ export default function SlotPicker(_ref) {
           var active = slot === s;
           return /*#__PURE__*/_jsx("button", {
             type: "button",
-            disabled: taken || !day,
+            disabled: booked || taken || !day,
             onClick: function onClick() {
               return setSlot(s);
             },

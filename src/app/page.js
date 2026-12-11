@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import PrintStudio from "./PrintStudio";
 import { 
   ButtonCard, 
   CardProfile, 
@@ -45,14 +46,11 @@ import {
 } from "../components";
 import { Sun, Moon, Home, Search, Settings, User, Bell, Rocket, Zap, LayoutGrid, Sparkles, Droplet, Orbit, Eye } from "lucide-react";
 
-export default function Playground() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [liquidVal, setLiquidVal] = useState(64);
+const PlaygroundTheme = React.createContext(false);
 
-  const toggleDarkMode = () => setDarkMode(!darkMode);
-
-  const Section = ({ title, children }) => (
+function Section({ title, children }) {
+  const darkMode = React.useContext(PlaygroundTheme);
+  return (
     <section className="mb-24">
       <h2 className={`text-4xl font-black mb-12 pb-4 border-b-4 tracking-tighter uppercase ${darkMode ? 'text-white border-gray-800' : 'text-gray-900 border-gray-100'}`}>
         {title}
@@ -62,9 +60,12 @@ export default function Playground() {
       </div>
     </section>
   );
+}
 
-  const ComponentWrapper = ({ name, children, fullWidth = false, description = "" }) => (
-    <div className={`flex flex-col gap-6 ${fullWidth ? 'md:col-span-2 lg:col-span-3' : ''}`}>
+function ComponentWrapper({ name, children, fullWidth = false, description = "" }) {
+  const darkMode = React.useContext(PlaygroundTheme);
+  return (
+    <div data-demo={name} className={`min-w-0 flex flex-col gap-6 ${fullWidth ? 'md:col-span-2 lg:col-span-3' : ''}`}>
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
            <div className={`w-2 h-2 rounded-full ${darkMode ? 'bg-blue-400' : 'bg-blue-600'}`} />
@@ -78,15 +79,24 @@ export default function Playground() {
           </p>
         )}
       </div>
-      <div className={`p-12 rounded-[2.5rem] border transition-colors duration-300 ${
-        darkMode 
-          ? 'bg-gray-900/40 border-gray-800 hover:border-gray-700 shadow-2xl shadow-black/50' 
+      <div className={`p-3 sm:p-6 xl:p-12 rounded-[2.5rem] border transition-colors duration-300 ${
+        darkMode
+          ? 'bg-gray-900/40 border-gray-800 hover:border-gray-700 shadow-2xl shadow-black/50'
           : 'bg-white border-gray-100 shadow-2xl shadow-gray-200/40 hover:shadow-gray-200/60'
       }`}>
         {children}
       </div>
     </div>
   );
+}
+
+
+export default function Playground() {
+  const [darkMode, setDarkMode] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [liquidVal, setLiquidVal] = useState(64);
+
+  const toggleDarkMode = () => setDarkMode(!darkMode);
 
   const dockItems = [
     { icon: <Home size={20} />, label: "Home", onClick: () => console.log("Home") },
@@ -134,6 +144,7 @@ export default function Playground() {
   ];
 
   return (
+    <PlaygroundTheme.Provider value={darkMode}>
     <main className={`min-h-screen transition-colors duration-700 ${darkMode ? 'bg-black text-white' : 'bg-[#FDFDFD] text-gray-900'}`}>
       {/* Header */}
       <header className={`sticky top-0 z-[100] backdrop-blur-2xl border-b transition-colors duration-500 ${
@@ -154,6 +165,7 @@ export default function Playground() {
             </div>
           </div>
           <button
+            aria-label={darkMode ? "Activar tema claro" : "Activar tema oscuro"}
             onClick={toggleDarkMode}
             className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300 ${
               darkMode ? 'bg-gray-900 text-yellow-400 hover:bg-gray-800' : 'bg-gray-100 text-slate-900 hover:bg-gray-200 shadow-sm'
@@ -164,7 +176,8 @@ export default function Playground() {
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-10 py-24">
+      <div className="max-w-7xl mx-auto px-5 py-12 sm:px-10 sm:py-16">
+        <PrintStudio darkMode={darkMode} />
 
         {/* SECTION: Intera Signature — reinterpretaciones originales */}
         <Section title="Intera Signature — New">
@@ -456,5 +469,6 @@ export default function Playground() {
         </div>
       </footer>
     </main>
+    </PlaygroundTheme.Provider>
   );
 }
