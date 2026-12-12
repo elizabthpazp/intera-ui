@@ -36,3 +36,8 @@ export { default as InkDuos } from "./components/interactive/InkDuos";
 export { default as ProofDeck } from "./components/interactive/ProofDeck";
 
 export { cn } from "./lib/utils";
+export { default as SeatAtlas } from "./components/interactive/SeatAtlas";
+export { default as PennySplit } from "./components/interactive/PennySplit";
+export { default as ShadowBench } from "./components/interactive/ShadowBench";
+export { default as FocusDial } from "./components/interactive/FocusDial";
+export { default as MeridianBoard } from "./components/interactive/MeridianBoard";

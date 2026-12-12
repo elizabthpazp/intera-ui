@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import PrintStudio from "./PrintStudio";
+import Link from "next/link";
+import { demos } from "./demo/catalog";
 import { 
   ButtonCard, 
   CardProfile, 
@@ -177,6 +179,18 @@ export default function Playground() {
       </header>
 
       <div className="max-w-7xl mx-auto px-5 py-12 sm:px-10 sm:py-16">
+        <section id="independientes" lang="es" className="mb-20 scroll-mt-28">
+          <h2 className="mb-8 text-4xl font-black tracking-tight">Componentes independientes</h2>
+          <div className="grid items-start gap-8 md:grid-cols-2">
+            {demos.map(({ slug, name, description, Component }) => (
+              <article data-demo={name} key={slug} className="min-w-0">
+                <h3 className="font-bold"><Link href={`/demo/${slug}`} className="underline underline-offset-4">{name}</Link></h3>
+                <p className="mb-4 mt-1 text-sm">{description}</p>
+                <Component headingAs="h4" />
+              </article>
+            ))}
+          </div>
+        </section>
         <PrintStudio darkMode={darkMode} />
 
         {/* SECTION: Intera Signature — reinterpretaciones originales */}

@@ -8,6 +8,8 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 import React, { useState } from "react";
 import PrintStudio from "./PrintStudio";
+import Link from "next/link";
+import { demos } from "./demo/catalog";
 import { ButtonCard, CardProfile, Activities, TreeTriangle, Tree, GiftBox, CatLoader, BorderImage, TextMasking, MagneticDock, InteractiveLens, MorphingSearch, ElasticSlider, GlassStack, MagneticButton, SwipeToConfirm, FluidTabs, PerspectiveCard, InteractiveAccordion, CommandPalette, BottomSheet, ImageCompare, BentoGrid, KineticMorphText, LiquidProgress, OrbitalMenu, SpotlightGrid, NebulaDrift, StarfallField, PulseGrid, FluxBorder, LoopCards, BloomText, TrailBeam, SmartTable, FlowWizard, DropVault, SlotPicker, PriceForge, FlowBoard } from "../components";
 import { Sun, Moon, Home, Search, Settings, User, Bell, Rocket, Zap, LayoutGrid, Sparkles, Droplet, Orbit, Eye } from "lucide-react";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
@@ -247,7 +249,40 @@ export default function Playground() {
         })
       }), /*#__PURE__*/_jsxs("div", {
         className: "max-w-7xl mx-auto px-5 py-12 sm:px-10 sm:py-16",
-        children: [/*#__PURE__*/_jsx(PrintStudio, {
+        children: [/*#__PURE__*/_jsxs("section", {
+          id: "independientes",
+          lang: "es",
+          className: "mb-20 scroll-mt-28",
+          children: [/*#__PURE__*/_jsx("h2", {
+            className: "mb-8 text-4xl font-black tracking-tight",
+            children: "Componentes independientes"
+          }), /*#__PURE__*/_jsx("div", {
+            className: "grid items-start gap-8 md:grid-cols-2",
+            children: demos.map(function (_ref3) {
+              var slug = _ref3.slug,
+                name = _ref3.name,
+                description = _ref3.description,
+                Component = _ref3.Component;
+              return /*#__PURE__*/_jsxs("article", {
+                "data-demo": name,
+                className: "min-w-0",
+                children: [/*#__PURE__*/_jsx("h3", {
+                  className: "font-bold",
+                  children: /*#__PURE__*/_jsx(Link, {
+                    href: "/demo/".concat(slug),
+                    className: "underline underline-offset-4",
+                    children: name
+                  })
+                }), /*#__PURE__*/_jsx("p", {
+                  className: "mb-4 mt-1 text-sm",
+                  children: description
+                }), /*#__PURE__*/_jsx(Component, {
+                  headingAs: "h4"
+                })]
+              }, slug);
+            })
+          })]
+        }), /*#__PURE__*/_jsx(PrintStudio, {
           darkMode: darkMode
         }), /*#__PURE__*/_jsxs(Section, {
           title: "Intera Signature \u2014 New",

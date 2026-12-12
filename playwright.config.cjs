@@ -10,9 +10,9 @@ module.exports = defineConfig({
   use: { baseURL, screenshot: "only-on-failure", trace: "retain-on-failure" },
   projects: [
     { name: "chromium", testIgnore: "**/touch.spec.js", use: { browserName: "chromium" } },
-    { name: "firefox", testMatch: "**/studio.spec.js", use: { browserName: "firefox" } },
-    { name: "webkit", testMatch: "**/studio.spec.js", use: { browserName: "webkit" } },
-    { name: "android", testMatch: "**/touch.spec.js", use: { ...devices["Pixel 7"] } },
+    { name: "firefox", testMatch: ["**/studio.spec.js", "**/independent.spec.js"], use: { browserName: "firefox" } },
+    { name: "webkit", testMatch: ["**/studio.spec.js", "**/independent.spec.js"], use: { browserName: "webkit" } },
+    { name: "android", testMatch: ["**/touch.spec.js", "**/independent.spec.js"], use: { ...devices["Pixel 7"] } },
   ],
   webServer: process.env.PLAYWRIGHT_BASE_URL ? undefined : {
     command: "node node_modules/next/dist/bin/next dev --webpack -p 3110",

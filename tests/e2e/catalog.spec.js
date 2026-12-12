@@ -127,9 +127,9 @@ test("la paleta abre y cierra el panel y se manejan los controles por teclado", 
   await expect(compare).not.toHaveAttribute("aria-valuenow", "50");
 });
 
-test("las 40 demos del catálogo caben en móvil, tableta y escritorio", async ({ page }) => {
+test("las 45 demos del catálogo caben en móvil, tableta y escritorio", async ({ page }) => {
   const demos = page.locator("[data-demo]");
-  await expect(demos).toHaveCount(40);
+  await expect(demos).toHaveCount(45);
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await expect.poll(() => page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(width);
