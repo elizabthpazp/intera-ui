@@ -1,5 +1,14 @@
 "use client";
 
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+var _excluded = ["title", "form", "ink", "overprint", "edition", "defaultOffset", "onOffsetChange", "labels", "icons", "posterStyle", "theme"];
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
@@ -7,6 +16,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+import { appearance } from "../../lib/appearance";
 import React, { useEffect, useRef, useState } from "react";
 import { Download, MoveHorizontal } from "lucide-react";
 
@@ -41,6 +51,8 @@ function makeSections(form) {
     return a.depth - b.depth;
   });
 }
+
+/** @typedef {{paper?:string, brand?:string, editionLabel?:string, brandFont?:string, editionFont?:string, titleFont?:string}} PosterStyle */
 var paper = "#f6f2dd";
 var sectionCache = new Map();
 var paperGrain;
@@ -48,7 +60,8 @@ function drawForm(ctx, width, height, _ref) {
   var form = _ref.form,
     ink = _ref.ink,
     overprint = _ref.overprint,
-    offset = _ref.offset;
+    offset = _ref.offset,
+    posterStyle = _ref.posterStyle;
   var shape = ["orbit", "fold", "wave"].includes(form) ? form : "orbit";
   if (!sectionCache.has(shape)) sectionCache.set(shape, makeSections(shape));
   var scale = Math.min(width / 312, height / 212);
@@ -60,8 +73,9 @@ function drawForm(ctx, width, height, _ref) {
     _step;
   try {
     for (_iterator.s(); !(_step = _iterator.n()).done;) {
+      var _posterStyle$paper;
       var path = _step.value.path;
-      ctx.fillStyle = paper;
+      ctx.fillStyle = (_posterStyle$paper = posterStyle === null || posterStyle === void 0 ? void 0 : posterStyle.paper) !== null && _posterStyle$paper !== void 0 ? _posterStyle$paper : paper;
       ctx.fill(path);
       ctx.save();
       ctx.translate(offset * 0.85, offset * 0.35);
@@ -82,12 +96,13 @@ function drawForm(ctx, width, height, _ref) {
 
 // Draw in the same logical units for the preview and high-resolution output.
 function drawPoster(ctx, width, height, props) {
+  var _props$posterStyle$pa, _props$posterStyle, _props$posterStyle$br, _props$posterStyle2, _props$posterStyle$br2, _props$posterStyle3, _props$posterStyle$ed, _props$posterStyle4, _props$posterStyle$ed2, _props$posterStyle5, _props$posterStyle$ti, _props$posterStyle6;
   var w = width / height > 1.45 ? 800 : 460;
   var h = height * w / width;
   var pad = w * 0.04;
   ctx.save();
   ctx.scale(width / w, width / w);
-  ctx.fillStyle = paper;
+  ctx.fillStyle = (_props$posterStyle$pa = (_props$posterStyle = props.posterStyle) === null || _props$posterStyle === void 0 ? void 0 : _props$posterStyle.paper) !== null && _props$posterStyle$pa !== void 0 ? _props$posterStyle$pa : paper;
   ctx.fillRect(0, 0, w, h);
   if (!paperGrain) {
     paperGrain = document.createElement("canvas");
@@ -99,11 +114,11 @@ function drawPoster(ctx, width, height, props) {
   ctx.fillStyle = ctx.createPattern(paperGrain, "repeat");
   ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = props.ink;
-  ctx.font = "bold 14px system-ui";
-  ctx.fillText("Intera Estampas", pad, pad + 10);
+  ctx.font = (_props$posterStyle$br = (_props$posterStyle2 = props.posterStyle) === null || _props$posterStyle2 === void 0 ? void 0 : _props$posterStyle2.brandFont) !== null && _props$posterStyle$br !== void 0 ? _props$posterStyle$br : "bold 14px system-ui";
+  ctx.fillText((_props$posterStyle$br2 = (_props$posterStyle3 = props.posterStyle) === null || _props$posterStyle3 === void 0 ? void 0 : _props$posterStyle3.brand) !== null && _props$posterStyle$br2 !== void 0 ? _props$posterStyle$br2 : "Intera Estampas", pad, pad + 10);
   ctx.textAlign = "right";
-  ctx.font = "13px monospace";
-  ctx.fillText("Prueba ".concat(props.edition), w - pad, pad + 10);
+  ctx.font = (_props$posterStyle$ed = (_props$posterStyle4 = props.posterStyle) === null || _props$posterStyle4 === void 0 ? void 0 : _props$posterStyle4.editionFont) !== null && _props$posterStyle$ed !== void 0 ? _props$posterStyle$ed : "13px monospace";
+  ctx.fillText("".concat((_props$posterStyle$ed2 = (_props$posterStyle5 = props.posterStyle) === null || _props$posterStyle5 === void 0 ? void 0 : _props$posterStyle5.editionLabel) !== null && _props$posterStyle$ed2 !== void 0 ? _props$posterStyle$ed2 : "Prueba", " ").concat(props.edition), w - pad, pad + 10);
   ctx.fillRect(pad, pad + 21, w - pad * 2, 1);
   ctx.save();
   ctx.translate(pad, pad + 23);
@@ -111,7 +126,7 @@ function drawPoster(ctx, width, height, props) {
   ctx.restore();
   ctx.textAlign = "left";
   ctx.fillStyle = props.ink;
-  ctx.font = "italic ".concat(Math.round(w * 0.105), "px Georgia, serif");
+  ctx.font = (_props$posterStyle$ti = (_props$posterStyle6 = props.posterStyle) === null || _props$posterStyle6 === void 0 ? void 0 : _props$posterStyle6.titleFont) !== null && _props$posterStyle$ti !== void 0 ? _props$posterStyle$ti : "italic ".concat(Math.round(w * 0.105), "px Georgia, serif");
   ctx.fillText(props.title, pad, h - pad, w - pad * 2 - 65);
   ctx.globalCompositeOperation = "multiply";
   var _iterator2 = _createForOfIteratorHelper([props.ink, props.overprint].entries()),
@@ -134,7 +149,7 @@ function drawPoster(ctx, width, height, props) {
   ctx.restore();
 }
 
-/** @param {{form?: "orbit"|"fold"|"wave", ink?: string, overprint?: string, offset?: number, title?: string, edition?: string, className?: string}} props */
+/** @param {{form?: "orbit"|"fold"|"wave", ink?: string, overprint?: string, offset?: number, title?: string, edition?: string, className?: string, posterStyle?:PosterStyle, style?:React.CSSProperties, "data-slot"?:string}} props */
 export function PrintArtwork(_ref2) {
   var _ref2$form = _ref2.form,
     form = _ref2$form === void 0 ? "orbit" : _ref2$form,
@@ -146,7 +161,10 @@ export function PrintArtwork(_ref2) {
     offset = _ref2$offset === void 0 ? 5 : _ref2$offset,
     title = _ref2.title,
     edition = _ref2.edition,
-    className = _ref2.className;
+    className = _ref2.className,
+    posterStyle = _ref2.posterStyle,
+    style = _ref2.style,
+    slot = _ref2["data-slot"];
   var ref = useRef(null);
   useEffect(function () {
     var canvas = ref.current;
@@ -167,7 +185,8 @@ export function PrintArtwork(_ref2) {
         overprint: overprint,
         offset: offset,
         title: title,
-        edition: edition
+        edition: edition,
+        posterStyle: posterStyle
       });
     }
     draw();
@@ -176,19 +195,22 @@ export function PrintArtwork(_ref2) {
     return function () {
       return observer.disconnect();
     };
-  }, [form, ink, overprint, offset, title, edition]);
+  }, [form, ink, overprint, offset, title, edition, posterStyle]);
   return /*#__PURE__*/_jsx("canvas", {
     "aria-hidden": "true",
     ref: ref,
-    className: className
+    className: className,
+    style: style,
+    "data-slot": slot
   });
 }
 
 /**
- * @param {{title?: string, form?: "orbit"|"fold"|"wave", ink?: string, overprint?: string,
+ * @param {import("../../lib/appearance").Appearance<"poster"|"canvas"|"controls"|"label"|"slider"|"value"|"downloadButton"|"error"> & {labels?: Partial<Record<"poster"|"download"|"offset"|"register"|"error",string>>, icons?: Partial<Record<"Download"|"MoveHorizontal",React.ElementType>>, posterStyle?:PosterStyle, title?: string, form?: "orbit"|"fold"|"wave", ink?: string, overprint?: string,
  * edition?: string, defaultOffset?: number, onOffsetChange?: (offset:number)=>void}} props
  */
 export default function PressPrint(_ref3) {
+  var _icons$Download, _icons$MoveHorizontal, _labels$poster, _labels$register, _labels$offset, _theme$primary, _labels$download, _labels$error;
   var _ref3$title = _ref3.title,
     title = _ref3$title === void 0 ? "Órbita" : _ref3$title,
     _ref3$form = _ref3.form,
@@ -201,7 +223,20 @@ export default function PressPrint(_ref3) {
     edition = _ref3$edition === void 0 ? "01" : _ref3$edition,
     _ref3$defaultOffset = _ref3.defaultOffset,
     defaultOffset = _ref3$defaultOffset === void 0 ? 5 : _ref3$defaultOffset,
-    onOffsetChange = _ref3.onOffsetChange;
+    onOffsetChange = _ref3.onOffsetChange,
+    _ref3$labels = _ref3.labels,
+    labels = _ref3$labels === void 0 ? {} : _ref3$labels,
+    _ref3$icons = _ref3.icons,
+    icons = _ref3$icons === void 0 ? {} : _ref3$icons,
+    posterStyle = _ref3.posterStyle,
+    _ref3$theme = _ref3.theme,
+    theme = _ref3$theme === void 0 ? {} : _ref3$theme,
+    appearanceProps = _objectWithoutProperties(_ref3, _excluded);
+  var DownloadIcon = (_icons$Download = icons.Download) !== null && _icons$Download !== void 0 ? _icons$Download : Download;
+  var MoveHorizontalIcon = (_icons$MoveHorizontal = icons.MoveHorizontal) !== null && _icons$MoveHorizontal !== void 0 ? _icons$MoveHorizontal : MoveHorizontal;
+  var part = appearance(_objectSpread({
+    theme: theme
+  }, appearanceProps));
   var _useState = useState(function () {
       return Math.max(-20, Math.min(20, Math.round(defaultOffset)));
     }),
@@ -233,7 +268,8 @@ export default function PressPrint(_ref3) {
       overprint: overprint,
       offset: offset,
       title: title,
-      edition: edition
+      edition: edition,
+      posterStyle: posterStyle
     });
     canvas.toBlob(function (blob) {
       if (!blob) {
@@ -260,13 +296,12 @@ export default function PressPrint(_ref3) {
     var distance = (event.clientX - drag.current.x) / event.currentTarget.clientWidth;
     change(Math.max(-20, Math.min(20, Math.round(drag.current.offset + distance * 60))));
   }
-  return /*#__PURE__*/_jsxs("div", {
-    className: "min-w-0",
-    children: [/*#__PURE__*/_jsx("div", {
+  return /*#__PURE__*/_jsxs("div", _objectSpread(_objectSpread({}, part("root", "min-w-0")), {}, {
+    children: [/*#__PURE__*/_jsx("div", _objectSpread(_objectSpread({
       ref: poster,
       role: "img",
-      "aria-label": "Estampa ".concat(title, ", prueba ").concat(edition, ", registro ").concat(offset),
-      className: "relative aspect-[5/4] touch-pan-y select-none overflow-hidden rounded-lg bg-[#f6f2dd] sm:aspect-video cursor-ew-resize",
+      "aria-label": (_labels$poster = labels.poster) !== null && _labels$poster !== void 0 ? _labels$poster : "Estampa ".concat(title, ", prueba ").concat(edition, ", registro ").concat(offset)
+    }, part("poster", "relative aspect-[5/4] touch-pan-y select-none overflow-hidden rounded-lg bg-[#f6f2dd] sm:aspect-video cursor-ew-resize")), {}, {
       onPointerDown: function onPointerDown(e) {
         if (!e.isPrimary || e.button !== 0) return;
         drag.current = {
@@ -280,53 +315,50 @@ export default function PressPrint(_ref3) {
       onLostPointerCapture: function onLostPointerCapture() {
         drag.current = null;
       },
-      children: /*#__PURE__*/_jsx(PrintArtwork, {
+      children: /*#__PURE__*/_jsx(PrintArtwork, _objectSpread({
+        posterStyle: posterStyle,
         form: form,
         ink: ink,
         overprint: overprint,
         offset: offset,
         title: title,
-        edition: edition,
-        className: "absolute inset-0 block h-full w-full"
-      })
-    }), /*#__PURE__*/_jsxs("label", {
-      className: "mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm",
-      children: [/*#__PURE__*/_jsx(MoveHorizontal, {
+        edition: edition
+      }, part("canvas", "absolute inset-0 block h-full w-full")))
+    })), /*#__PURE__*/_jsxs("label", _objectSpread(_objectSpread({}, part("controls", "mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm")), {}, {
+      children: [/*#__PURE__*/_jsx(MoveHorizontalIcon, {
         size: 17,
         "aria-hidden": "true"
-      }), /*#__PURE__*/_jsx("span", {
-        className: "font-semibold",
-        children: "Registro"
-      }), /*#__PURE__*/_jsx("input", {
+      }), /*#__PURE__*/_jsx("span", _objectSpread(_objectSpread({}, part("label", "font-semibold")), {}, {
+        children: (_labels$register = labels.register) !== null && _labels$register !== void 0 ? _labels$register : "Registro"
+      })), /*#__PURE__*/_jsx("input", _objectSpread({
         type: "range",
-        "aria-label": "Registro de tinta",
+        "aria-label": (_labels$offset = labels.offset) !== null && _labels$offset !== void 0 ? _labels$offset : "Registro de tinta",
         min: "-20",
         max: "20",
         step: "1",
         value: offset,
         onChange: function onChange(e) {
           return change(Number(e.target.value));
-        },
-        className: "h-6 min-w-16 flex-1 cursor-ew-resize",
-        style: {
-          accentColor: "currentColor"
         }
-      }), /*#__PURE__*/_jsxs("span", {
-        className: "w-12 text-right font-mono tabular-nums",
+      }, part("slider", "h-6 min-w-16 flex-1 cursor-ew-resize", {
+        accentColor: (_theme$primary = theme.primary) !== null && _theme$primary !== void 0 ? _theme$primary : "currentColor"
+      }))), /*#__PURE__*/_jsxs("span", _objectSpread(_objectSpread({}, part("value", "w-12 text-right font-mono tabular-nums")), {}, {
         children: [offset > 0 ? "+" : "", offset, " u"]
-      })]
-    }), /*#__PURE__*/_jsxs("button", {
+      }))]
+    })), /*#__PURE__*/_jsxs("button", _objectSpread(_objectSpread({
       type: "button",
-      onClick: download,
-      className: "mt-4 inline-flex items-center gap-2 rounded-full bg-[#243d9b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#192b75] focus-visible:outline-offset-2",
-      children: [/*#__PURE__*/_jsx(Download, {
+      onClick: download
+    }, part("downloadButton", "mt-4 inline-flex items-center gap-2 rounded-full bg-[#243d9b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#192b75] focus-visible:outline-offset-2", {
+      backgroundColor: theme.primary
+    })), {}, {
+      children: [/*#__PURE__*/_jsx(DownloadIcon, {
         size: 16,
         "aria-hidden": "true"
-      }), " Descargar PNG"]
-    }), exportError && /*#__PURE__*/_jsx("p", {
-      role: "alert",
-      className: "mt-2 text-sm",
-      children: "No se pudo generar la estampa. Intenta descargarla de nuevo."
-    })]
-  });
+      }), " ", (_labels$download = labels.download) !== null && _labels$download !== void 0 ? _labels$download : "Descargar PNG"]
+    })), exportError && /*#__PURE__*/_jsx("p", _objectSpread(_objectSpread({
+      role: "alert"
+    }, part("error", "mt-2 text-sm")), {}, {
+      children: (_labels$error = labels.error) !== null && _labels$error !== void 0 ? _labels$error : "No se pudo generar la estampa. Intenta descargarla de nuevo."
+    }))]
+  }));
 }

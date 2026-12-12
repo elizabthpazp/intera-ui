@@ -1,12 +1,17 @@
 "use client";
+import { appearance } from "../../lib/appearance";
 import React, { useEffect, useRef, useState } from "react";
 
-/** @param {{headingAs?: "h2"|"h3"|"h4", minutes?:number, onComplete?:()=>void}} props */
+/** @param {import("../../lib/appearance").Appearance<"heading"|"ring"|"timer"|"status"|"controls"|"toggleButton"|"resetButton"|"running"> & {labels?: Partial<Record<"heading"|"complete"|"running"|"ready"|"paused"|"pause"|"start"|"resume"|"reset",string>>, headingAs?: "h2"|"h3"|"h4", minutes?:number, onComplete?:()=>void}} props */
 export default function FocusDial({
   headingAs: Heading = "h2",
   minutes = 25,
   onComplete,
+  labels = {},
+  theme = {},
+  ...appearanceProps
 }) {
+  const part = appearance({ theme, ...appearanceProps });
   const duration = Math.max(1, Math.round(minutes * 60));
   const [remaining, setRemaining] = useState(duration);
   const [end, setEnd] = useState(null);
@@ -31,36 +36,53 @@ export default function FocusDial({
   return (
     <section
       aria-label="FocusDial"
-      className="rounded-[2rem] bg-[#133f45] p-6 text-center text-[#def4ec]"
+      {...part(
+        "root",
+        "rounded-[2rem] bg-[#133f45] p-6 text-center text-[#def4ec]",
+      )}
     >
-      <Heading className="text-2xl font-semibold">Tiempo de enfoque</Heading>
+      <Heading {...part("heading", "text-2xl font-semibold")}>
+        {labels.heading ?? "Tiempo de enfoque"}
+      </Heading>
       <div
-        className="mx-auto my-5 grid h-44 w-44 place-items-center rounded-full p-2"
-        style={{
-          background: `conic-gradient(#f5bd82 ${(remaining / duration) * 360}deg,#326369 0)`,
-        }}
+        {...part(
+          "ring",
+          "mx-auto my-5 grid h-44 w-44 place-items-center rounded-full p-2",
+          {
+            background: `conic-gradient(${theme.primary ?? "#f5bd82"} ${(remaining / duration) * 360}deg,${theme.track ?? "#326369"} 0)`,
+          },
+        )}
       >
         <div
           role="timer"
-          className="grid h-full w-full place-content-center rounded-full bg-[#133f45] font-mono text-4xl tabular-nums"
+          {...part(
+            "timer",
+            "grid h-full w-full place-content-center rounded-full bg-[#133f45] font-mono text-4xl tabular-nums",
+            { background: theme.background ?? theme.backgroundColor },
+          )}
         >
           {String(Math.floor(remaining / 60)).padStart(2, "0")}:
           {String(remaining % 60).padStart(2, "0")}
         </div>
       </div>
-      <p aria-live="polite" className="mb-4 text-sm">
+      <p aria-live="polite" {...part("status", "mb-4 text-sm")}>
         {!remaining
-          ? "Sesión completada"
+          ? (labels.complete ?? "Sesión completada")
           : end
-            ? "Sesión en curso"
+            ? (labels.running ?? "Sesión en curso")
             : remaining === duration
-              ? "Listo para empezar"
-              : "Sesión en pausa"}
+              ? (labels.ready ?? "Listo para empezar")
+              : (labels.paused ?? "Sesión en pausa")}
       </p>
-      <div className="flex flex-wrap justify-center gap-2">
+      <div {...part("controls", "flex flex-wrap justify-center gap-2")}>
         <button
           type="button"
-          className="rounded-full bg-[#f5bd82] px-5 py-2 font-semibold text-[#15373a]"
+          {...part(
+            "toggleButton",
+            "rounded-full bg-[#f5bd82] px-5 py-2 font-semibold text-[#15373a]",
+            { backgroundColor: theme.primary },
+            end ? "running" : undefined,
+          )}
           onClick={() => {
             if (end) {
               setRemaining(Math.max(0, Math.ceil((end - Date.now()) / 1000)));
@@ -73,20 +95,23 @@ export default function FocusDial({
           }}
         >
           {end
-            ? "Pausar"
+            ? (labels.pause ?? "Pausar")
             : remaining === duration || !remaining
-              ? "Iniciar"
-              : "Continuar"}
+              ? (labels.start ?? "Iniciar")
+              : (labels.resume ?? "Continuar")}
         </button>
         <button
           type="button"
-          className="rounded-full border border-white/60 px-4 py-2"
+          {...part(
+            "resetButton",
+            "rounded-full border border-white/60 px-4 py-2",
+          )}
           onClick={() => {
             setEnd(null);
             setRemaining(duration);
           }}
         >
-          Reiniciar
+          {labels.reset ?? "Reiniciar"}
         </button>
       </div>
     </section>

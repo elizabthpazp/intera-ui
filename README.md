@@ -52,6 +52,35 @@ function App() {
 export default App;
 ```
 
+## Styling individual components
+
+`SeatAtlas`, `FocusDial`, `PennySplit`, `ShadowBench`, `MeridianBoard`, `PressPrint`, `InkDuos` and `ProofDeck` accept a per-instance theme and overrides for named parts.
+
+```jsx
+import { SeatAtlas } from "@elizabthpazp/intera-ui";
+
+<SeatAtlas
+  className="booking"
+  theme={{
+    background: "#131b30",
+    text: "#f7faff",
+    primary: "#b6eddb",
+    fontFamily: "Inter, sans-serif",
+    border: "1px solid #526184",
+    borderRadius: 16,
+    padding: 24,
+    shadow: "0 8px 32px #0002",
+  }}
+  classNames={{ seat: "booking-seat", confirmButton: "rounded-full" }}
+  styles={{ selectedSeat: { backgroundColor: "#ffd783", borderRadius: 8 } }}
+  labels={{ heading: "Choose your seats", confirm: "Continue" }}
+/>
+```
+
+Use `style` for final root overrides. Each part accepts CSS through `styles` and classes through `classNames`. State styles take precedence over base part styles. Inspect `data-slot` and `data-state` or use the TypeScript suggestions to find names. For example, use `.booking-seat:hover:not(:disabled)` for hover effects. Inline styles take precedence over normal CSS classes.
+
+Use `icons` to replace icon components, `labels` for interface copy and `locale` for number or date formatting in PennySplit and MeridianBoard. In PressPrint, `posterStyle` sets the paper color, brand, edition label and canvas fonts in both the preview and exported PNG.
+
 # 📂 Project Structure
 ```plaintext 
 intera-ui/
